@@ -5,111 +5,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Comidas Favoritas</title>
     <style>
-        /* CSS3 - Estilos Generales */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --primary: #ff9500;
+        }
+
+        * {
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0a00, #2a1a00);
+            color: #ffffff;
             line-height: 1.6;
         }
 
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 2rem;
+        .hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
+            position: relative;
+            background: url('https://picsum.photos/id/1060/1920/1080') center/cover no-repeat;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-
-        .hero-image {
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            height: 100%;
+            background: rgba(20, 10, 0, 0.75);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            background: linear-gradient(90deg, #ff9500, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meals-section {
+            padding: 50px 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
         h2 {
-            color: #e67e22;
-            border-bottom: 2px solid #e67e22;
-            padding-bottom: 10px;
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
         }
 
-        /* Lista Ordenada */
         ol {
-            background: white;
-            padding: 2rem 2rem 2rem 3rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem 2rem 2rem 3.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 3rem;
         }
 
-        li {
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
+        ol li {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        ol li::marker {
+            color: var(--primary);
             font-weight: bold;
         }
 
-        /* Botón con efecto Hover */
-        .btn-contacto {
-            display: inline-block;
-            background-color: #27ae60;
-            color: white;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-            margin-top: 1rem;
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
         }
 
-        .btn-contacto:hover {
-            background-color: #c0392b; /* Cambia de verde a rojo al pasar el mouse */
+        .meal-card {
+            background: rgba(255,255,255,0.06);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
         }
 
-        /* Diseño Responsive (Media Query) */
-        @media (max-width: 600px) {
-            header {
-                padding: 1rem;
-            }
-            li {
-                font-size: 1rem;
-            }
-            .btn-contacto {
-                display: block;
-                text-align: center;
-            }
+        .meal-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .meal-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero { height: 30vh; }
+            ol { padding: 1.5rem 1.5rem 1.5rem 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Gastronomía Favorita</h1>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Mis Comidas Favoritas</h1>
+        </div>
     </header>
 
-    <div class="container">
+    <main class="meals-section">
+        <h2>Ingredientes y Detalles</h2>
         
-        <h2>Mi Top 3 de Delicias</h2>
+        <ol>
+            <li>
+                <strong>Pasticho:</strong> Láminas de pasta, carne molida en boloñesa, salsa bechamel, jamón, queso mozzarella y parmesano. Sazonado con ajo, cebolla y albahaca.
+            </li>
+            <li>
+                <strong>Pizza Hawaiana:</strong> Masa artesanal, salsa de tomate natural, queso mozzarella fundido, jamón cocido y trozos de piña dulce.
+            </li>
+            <li>
+                <strong>Asado Negro:</strong> Muchacho redondo sellado en caramelo de papelón, vino tinto, ají dulce, cebolla, pimentón y un marinado de salsa inglesa con especias. 
+            </li>
+        </ol>
 
-<div class="plato">
-    <img src="pasticho.jpg" alt="Pasticho Venezolano" class="hero-image">
-    <p><strong>1. Pasticho Venezolano:</strong> Capas de pasta, carne y mucha crema bechamel.</p>
-</div>
+        <div class="meals-grid">
+            <article class="meal-card">
+                <img src="pasticho.jpg" alt="Pasticho">
+                <div class="meal-info"><h3>Pasticho</h3></div>
+            </article>
 
-<div class="plato">
-    <img src="pizza.jpg" alt="Pizza Hawaiana" class="hero-image">
-    <p><strong>2. Pizza Hawaiana:</strong> El clásico toque tropical de la piña y el jamón.</p>
-</div>
+            <article class="meal-card">
+                <img src="pizza.jpg" alt="Pizza Hawaiana">
+                <div class="meal-info"><h3>Pizza Hawaiana</h3></div>
+            </article>
 
-<div class="plato">
-    <img src="asado.jpg" alt="Asado Negro" class="hero-image">
-    <p><strong>3. Asado Negro:</strong> Carne tierna con un sabor único a papelón.</p>
-</div>
+            <article class="meal-card">
+                <img src="asado.jpg" alt="Asado Negro">
+                <div class="meal-info"><h3>Asado Negro</h3></div>
+            </article>
+        </div>
+    </main>
+
 </body>
 </html>
